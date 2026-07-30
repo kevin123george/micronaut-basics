@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: micronaut-basics-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: micronaut_basics
+      POSTGRES_USER: micronaut
+      POSTGRES_PASSWORD: micronaut_dev_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - micronaut-basics-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  micronaut-basics-postgres-data:
